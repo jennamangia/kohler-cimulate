@@ -18,44 +18,44 @@ const messages: {
 }[] = [
   {
     speaker: "Shopper",
-    text: "I’m renovating my primary bathroom and want it to feel like a luxury spa. Where should I start?",
+    text: "I'm renovating my bathroom to feel more like a luxury spa. I love the look of this showerhead, but will it give me a strong enough spray?",
     pause: 1800,
   },
   {
     speaker: "Shopper Agent",
-    text: "I’d start with the shower, then look at a soaking bath and a lighted mirror. For the shower, do you prefer gentle overhead rain or a fuller spray that feels strong enough to rinse your hair?",
+    text: "The Statement rainhead you’re viewing has two sprays. Full Coverage uses Katalyst® air induction to mix air into the water for larger, drenching droplets. Deep Massage uses twisting streams for a more focused spray. It’s rated at 1.75 gpm at 80 psi. The spray can feel fuller without raising your home’s water pressure.",
     pause: 5500,
   },
   {
     speaker: "Shopper",
-    text: "I want rainfall, but I don’t want to give up the feeling of strong water pressure.",
+    text: "Is there another showerhead you'd recommend? I want to make sure I'm choosing the right one.",
     pause: 1800,
   },
   {
     speaker: "Shopper Agent",
-    text: "Both of these rainheads use Katalyst® air induction in their rain spray. It mixes air into the water to make larger, fuller droplets. That changes how the spray feels without raising your home’s water pressure.",
+    text: "I’d compare it with the 8-inch Contemporary Round. It also uses Katalyst® and has a higher maximum flow of 2.5 gpm, with one rain setting. Here are both options.",
     content: "rainheads",
     pause: 11000,
   },
   {
     speaker: "Shopper",
-    text: "How do the two rainheads differ, and which would you choose for me?",
+    text: "What would I gain or give up with the Contemporary? Which would you choose for my spa shower?",
     pause: 1800,
   },
   {
     speaker: "Shopper Agent",
-    text: "Here’s how they compare in Polished Chrome.",
+    text: "Here’s how they compare in Polished Chrome, including what you’d need to install each one.",
     content: "comparison",
     pause: 14000,
   },
   {
     speaker: "Shopper Agent",
-    text: "I’d choose Statement for your spa shower if you can ceiling-mount it. Its wider head gives you a broader rainfall experience, and Deep Massage adds a more concentrated spray when you want it. If you mainly want higher flow in one rain setting, choose the 2.5 gpm Contemporary and confirm it’s allowed locally.",
+    text: "I’d stay with the Statement if you can ceiling-mount it. Its wider sprayface and two spray modes suit the spa experience you want. I’d choose the Contemporary if you’d rather have higher maximum flow and one rain setting. Check that 2.5 gpm is allowed locally.",
     pause: 8500,
   },
   {
     speaker: "Shopper",
-    text: "What soaking tub and lighted bathroom mirror would you pair with the Statement?",
+    text: "I think I'll go with the Statement. Can you recommend a soaking tub and lighted mirror to complete the look?",
     pause: 1800,
   },
   {
