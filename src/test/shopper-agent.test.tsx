@@ -2,6 +2,11 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ShopperAgent } from "@/components/microsite/ShopperAgent";
 
+const opening = /renovating my primary bathroom/;
+const firstAnswer = /do you prefer gentle overhead rain/;
+const showerPreference = /I want rainfall/;
+const pairing = /pair it with the Ceric/;
+
 describe("Illustrative Kohler Shopper Agent", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => {
@@ -44,44 +49,44 @@ describe("Illustrative Kohler Shopper Agent", () => {
 
     report(0.49);
     act(() => vi.advanceTimersByTime(2000));
-    expect(history.queryByText("How does the Vox sink install?")).toBeNull();
+    expect(history.queryByText(opening)).toBeNull();
 
     report(0.5);
     act(() => vi.advanceTimersByTime(900));
-    expect(history.queryByText("How does the Vox sink install?")).toBeNull();
+    expect(history.queryByText(opening)).toBeNull();
     report(0);
     act(() => vi.advanceTimersByTime(2000));
-    expect(history.queryByText("How does the Vox sink install?")).toBeNull();
+    expect(history.queryByText(opening)).toBeNull();
 
     report(0.5);
     act(() => vi.advanceTimersByTime(1000));
-    expect(history.getByText("How does the Vox sink install?")).toBeVisible();
+    expect(history.getByText(opening)).toBeVisible();
     act(() => vi.advanceTimersByTime(800));
     report(0);
     act(() => vi.advanceTimersByTime(10000));
-    expect(history.queryByText(/sits on top of the counter/)).toBeNull();
+    expect(history.queryByText(firstAnswer)).toBeNull();
     report(0.5);
     act(() => vi.advanceTimersByTime(999));
-    expect(history.queryByText(/sits on top of the counter/)).toBeNull();
+    expect(history.queryByText(firstAnswer)).toBeNull();
     act(() => vi.advanceTimersByTime(1));
-    expect(history.getByText(/sits on top of the counter/)).toBeVisible();
-    expect(history.getAllByText("How does the Vox sink install?")).toHaveLength(1);
+    expect(history.getByText(firstAnswer)).toBeVisible();
+    expect(history.getAllByText(opening)).toHaveLength(1);
 
     fireEvent.click(screen.getByRole("button", { name: "Pause conversation" }));
     report(0);
     report(0.5);
     act(() => vi.advanceTimersByTime(30000));
-    expect(history.queryByText(/small vanity/)).toBeNull();
+    expect(history.queryByText(showerPreference)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Resume conversation" }));
     advance();
-    expect(history.getByText(/small vanity/)).toBeVisible();
+    expect(history.getByText(showerPreference)).toBeVisible();
 
     for (let n = 0; n < 6; n++) advance();
     report(0);
     report(0.5);
     act(() => vi.advanceTimersByTime(10000));
     expect(screen.getByRole("button", { name: "Replay conversation" })).toBeVisible();
-    expect(history.getByText(/Start with the sink dimensions/)).toBeVisible();
+    expect(history.getByText(pairing)).toBeVisible();
   });
 
   it("leaves playback manual for visitors who prefer reduced motion", () => {
@@ -91,10 +96,10 @@ describe("Illustrative Kohler Shopper Agent", () => {
     render(<ShopperAgent />);
     report(0.75);
     act(() => vi.advanceTimersByTime(5000));
-    expect(screen.queryByText("How does the Vox sink install?")).toBeNull();
+    expect(screen.queryByText(opening)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Play conversation" }));
     advance();
-    expect(screen.getByText("How does the Vox sink install?")).toBeVisible();
+    expect(screen.getByText(opening)).toBeVisible();
   });
 
   it("plays messages sequentially, pauses when closed and resumes the same transcript", () => {
@@ -102,63 +107,78 @@ describe("Illustrative Kohler Shopper Agent", () => {
     fireEvent.click(screen.getByRole("button", { name: "Play conversation" }));
     advance();
     const history = screen.getByRole("log");
-    expect(within(history).getByText("How does the Vox sink install?")).toBeVisible();
-    expect(within(history).queryByText(/sits on top of the counter/)).toBeNull();
+    expect(within(history).getByText(opening)).toBeVisible();
+    expect(within(history).queryByText(firstAnswer)).toBeNull();
     advance();
-    expect(within(history).getByText(/sits on top of the counter/)).toBeVisible();
+    expect(within(history).getByText(firstAnswer)).toBeVisible();
 
     fireEvent.click(screen.getByRole("button", { name: "Close Shopper Agent" }));
     act(() => vi.advanceTimersByTime(60000));
     expect(screen.queryByRole("log")).toBeNull();
-    expect(screen.getByRole("img", { name: /WasteLAB Vox product page/ })).toBeVisible();
+    expect(
+      screen.getByRole("img", { name: /Kohler product page for the Statement/ }),
+    ).toBeVisible();
 
-    fireEvent.click(screen.getByRole("button", { name: "Ask about Vox" }));
+    fireEvent.click(screen.getByRole("button", { name: "Explore your spa bathroom" }));
     expect(screen.getByRole("log")).toBe(history);
-    expect(within(history).queryByText(/small vanity/)).toBeNull();
+    expect(within(history).queryByText(showerPreference)).toBeNull();
     act(() => vi.advanceTimersByTime(5500));
-    expect(within(history).getByText(/small vanity/)).toBeVisible();
-    expect(within(history).getByText("How does the Vox sink install?")).toBeVisible();
+    expect(within(history).getByText(showerPreference)).toBeVisible();
+    expect(within(history).getByText(opening)).toBeVisible();
   });
 
-  it("shows faucet product cards in the transcript and starts over on Replay", () => {
+  it("shows rainheads, compares them, recommends a fit and adds complementary products", () => {
     render(<ShopperAgent />);
     fireEvent.click(screen.getByRole("button", { name: "Play conversation" }));
     const history = within(screen.getByRole("log"));
-    for (let n = 0; n < 5; n++) advance();
-    expect(history.getByText("Can I see some faucet options?")).toBeVisible();
-    expect(history.queryByRole("list")).toBeNull();
+
+    for (let n = 0; n < 4; n++) advance();
+    const rainheads = within(history.getByRole("list", { name: "Rainheads for your shower" }));
+    expect(rainheads.getAllByRole("link")).toHaveLength(2);
+    expect(rainheads.getAllByRole("img")).toHaveLength(2);
+    expect(rainheads.getByText("$438.04")).toBeVisible();
+    expect(rainheads.getByText("$878.85")).toBeVisible();
+    expect(history.getByText(/without raising your home’s water pressure/)).toBeVisible();
+    expect(history.getByRole("button", { name: "Previous product" })).toBeDisabled();
+    expect(history.getByRole("button", { name: "Next product" })).toBeEnabled();
+    expect(history.queryByRole("table")).toBeNull();
+
     advance();
+    expect(history.getByText(/which would you choose for me/)).toBeVisible();
+    advance();
+    const comparison = within(history.getByRole("table", { name: "Compare the two rainheads" }));
+    expect(comparison.getAllByRole("columnheader")).toHaveLength(2);
+    expect(comparison.getByRole("cell", { name: "2.5 gpm" })).toBeVisible();
+    expect(comparison.getByRole("cell", { name: "1.75 gpm at 80 psi" })).toBeVisible();
+    advance();
+    expect(history.getByText(/choose Statement for your spa shower/)).toBeVisible();
+    advance();
+    expect(history.getByText(/What soaking tub and lighted bathroom mirror/)).toBeVisible();
+    advance();
+    const complements = within(history.getByRole("list", { name: "Complete your spa bathroom" }));
+    expect(complements.getByRole("link", { name: /Ceric/ })).toHaveAttribute(
+      "href",
+      expect.stringContaining("skuId=25984-0"),
+    );
+    expect(complements.getByRole("link", { name: /Verdera/ })).toHaveAttribute(
+      "href",
+      expect.stringContaining("skuId=99571-TLC-NA"),
+    );
+    expect(complements.getByText("$3,659.62")).toBeVisible();
+    expect(complements.getByText("$964.01")).toBeVisible();
 
-    const faucets = history.getByRole("list", { name: "Bathroom sink faucets" });
-    const links = within(faucets).getAllByRole("link");
-    expect(links).toHaveLength(3);
-    for (const link of links) {
-      expect(link).toHaveAttribute(
-        "href",
-        expect.stringContaining("www.kohler.com/en/products/bathroom-faucets/"),
-      );
-      expect(link.querySelector("img")).toHaveAttribute(
-        "src",
-        expect.stringContaining("/shopper-agent/"),
-      );
-    }
-    expect(history.getByRole("button", { name: "Previous faucet" })).toBeDisabled();
-    expect(history.getByRole("button", { name: "Next faucet" })).toBeEnabled();
-
-    for (let n = 0; n < 3; n++) advance();
-    expect(history.getByText(/Start with the sink dimensions/)).toBeVisible();
-    expect(history.getByText("How does the Vox sink install?")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Replay conversation" }));
     expect(history.queryByRole("list")).toBeNull();
-    expect(history.queryByText(/Start with the sink dimensions/)).toBeNull();
+    expect(history.queryByRole("table")).toBeNull();
+    expect(history.queryByText(pairing)).toBeNull();
     advance();
-    expect(history.getByText("How does the Vox sink install?")).toBeVisible();
+    expect(history.getByText(opening)).toBeVisible();
   });
 
   it("enlarges the product-page screenshot and closes on Escape", () => {
     render(<ShopperAgent />);
     fireEvent.click(screen.getByRole("button", { name: "Enlarge product page" }));
-    expect(screen.getByRole("dialog", { name: "Enlarged Vox product page" })).toBeVisible();
+    expect(screen.getByRole("dialog", { name: "Enlarged Statement product page" })).toBeVisible();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
   });
