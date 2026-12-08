@@ -16,10 +16,10 @@ export const kohler = {
       proposed: `${images}/sharkninja-high-suction-vacuum.png`,
       acsCount: "75 products",
       resultSummary:
-        "ACS surfaces vacuums aligned with the shopper’s desired suction power, even though “high suction” is absent from the visible product titles.",
+        "Cimulate surfaces vacuums aligned with the shopper’s desired suction power, even though “high suction” is absent from the visible product titles.",
       annotation: "Understanding the performance shoppers are looking for.",
       takeaway:
-        "Both shoppers want a product with a specific performance characteristic. ACS connects that requirement to relevant products in the retailer’s catalog.",
+        "Both shoppers want a product with a specific performance characteristic. Cimulate connects that requirement to relevant products in the retailer’s catalog.",
     },
     {
       id: "lighted-mirror",
@@ -35,10 +35,10 @@ export const kohler = {
       proposed: `${images}/sharkninja-vacuum-with-headlights.png`,
       acsCount: "47 products",
       resultSummary:
-        "ACS surfaces vacuums equipped with integrated lighting, even though headlights are absent from the visible product titles.",
+        "Cimulate surfaces vacuums equipped with integrated lighting, even though headlights are absent from the visible product titles.",
       annotation: "Understanding product features beyond the product name.",
       takeaway:
-        "Both shoppers want integrated lighting. ACS connects that requirement to relevant products using the shopper’s own words.",
+        "Both shoppers want integrated lighting. Cimulate connects that requirement to relevant products using the shopper’s own words.",
     },
     {
       id: "cutting-board",
@@ -54,7 +54,7 @@ export const kohler = {
       proposed: `${images}/cuisinart-dishwasher-safe-cutting-board.png`,
       acsCount: "22 products",
       resultSummary:
-        "ACS surfaces plastic and poly cutting boards consistent with the shopper’s desired functionality, even though dishwasher safety is absent from the visible product titles.",
+        "Cimulate surfaces plastic and poly cutting boards consistent with the shopper’s desired functionality, even though dishwasher safety is absent from the visible product titles.",
       annotation: "Connecting shopper requirements to functional product attributes.",
       takeaway:
         "The same search query shows how the two retailers’ search experiences connect a shopper’s requirement to relevant products.",

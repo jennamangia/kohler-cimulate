@@ -144,7 +144,7 @@ export function Hero({ setActive }: { setActive: (index: number) => void }) {
           </span>
           <h1 className="mt-6 text-5xl font-semibold leading-[1.04] md:text-7xl">
             Kohler has the right products.{" "}
-            <span className="text-sky">ACS helps shoppers find them.</span>
+            <span className="text-sky">Cimulate helps shoppers find them.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-navy-muted md:text-xl">
             Connect shoppers to the products that meet their needs, without requiring them to
@@ -429,8 +429,8 @@ export function Reimagined({
         <div className="reveal mt-12">
           <QueryTabs active={active} setActive={setActive} />
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Compare Kohler’s current results with captured ACS-powered searches from SharkNinja and
-            Cuisinart.
+            Compare Kohler’s current results with captured Cimulate-powered searches from SharkNinja
+            and Cuisinart.
           </p>
         </div>
         <div key={q.id} className="animate-in fade-in slide-in-from-bottom-3 mt-10 duration-500">
@@ -456,9 +456,9 @@ export function Reimagined({
               <p className="mb-2 font-semibold">“{q.acsQuery}”</p>
               <Screenshot
                 src={q.proposed}
-                label={`${q.retailer} · Powered by ACS`}
+                label={`${q.retailer} · Powered by Cimulate`}
                 featured
-                alt={`${q.retailer} ACS-powered search results for “${q.acsQuery}”`}
+                alt={`${q.retailer} Cimulate-powered search results for “${q.acsQuery}”`}
                 onZoom={() => setZoom(q.proposed)}
               />
               <p className="mt-4 font-semibold">{q.acsCount}</p>
@@ -502,8 +502,8 @@ export function Business() {
           ))}
         </div>
         <p className="mt-5 max-w-4xl text-xs leading-relaxed text-muted-foreground">
-          Source: Customer Success Metrics, as reported by Agentic Commerce Search customers.
-          Individual results vary.
+          Source: Customer Success Metrics, as reported by Cimulate customers. Individual results
+          vary.
         </p>
         <ul className="reveal mt-10 flex flex-wrap gap-2 border-t pt-8">
           {[

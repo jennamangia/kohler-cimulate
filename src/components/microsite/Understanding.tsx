@@ -112,9 +112,9 @@ export function Understanding() {
               />
               <QueryRewriteExample
                 label="Illustrative Kohler example"
-                query="Bathroom mirror with lights"
-                interpretation="Lighted bathroom mirror"
-                explanation="The rewrite maps the shopper’s wording to the catalog term for mirrors with integrated lighting."
+                query="Joanna Gaines kitchen sink"
+                interpretation="White apron-front farmhouse sink"
+                explanation="The model connects a recognizable design reference to relevant product styles, materials and visual characteristics, even when the reference itself doesn’t appear in the catalog."
               />
             </div>
           </article>
@@ -128,17 +128,22 @@ export function Understanding() {
             </h3>
             <div className="mt-3 space-y-3 leading-relaxed text-muted-foreground">
               <p>
-                Simulated journeys give the retailer’s model a foundation for understanding shopper
-                intent and identifying relevant products from the start.
+                Kohler’s own behavioral data is the foundation for understanding how its customers
+                shop. Searches, clicks, product exploration, add-to-carts, and purchases inform the
+                model about which products shoppers prefer and are most likely to buy.
               </p>
               <p>
-                Clicks, product exploration, add-to-carts, and purchases feed back into the same
-                model. That activity builds on what the model learned in simulation, helping it
-                order relevant products by what shoppers actually prefer and are most likely to buy.
+                Simulated shopping journeys supplement this data, filling in gaps where real-world
+                behavioral signals are limited — such as new products, emerging search queries, and
+                low-traffic categories.
+              </p>
+              <p>
+                As shoppers continue to interact with Kohler’s site, the model learns from their
+                behavior to continuously refine product relevance and ordering.
               </p>
             </div>
             <p className="mt-5 rounded-xl border border-primary/15 bg-secondary/65 p-4 text-sm font-semibold leading-relaxed text-primary">
-              Simulated shopping journeys + real shopper behavior
+              Real shopper behavior + simulated journeys to fill the gaps
               <ArrowRight className="mx-2 inline size-4 align-middle" aria-hidden="true" />
               Conversion-focused product ordering
             </p>
@@ -154,9 +159,8 @@ export function Understanding() {
               Keep commercetools. Upgrade Search.
             </h3>
             <p className="mt-1 max-w-4xl text-sm leading-relaxed text-navy-muted md:text-base">
-              Salesforce Agentic Commerce Search can work alongside Kohler’s existing commercetools
-              commerce platform through APIs, without requiring a move to Salesforce Commerce Cloud
-              or a full platform migration.
+              Cimulate works alongside Kohler’s existing commercetools platform through APIs,
+              without requiring a move to Salesforce Commerce Cloud or a full platform migration.
             </p>
             <img
               src="/images/brands/commercetools.svg"

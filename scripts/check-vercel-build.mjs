@@ -20,7 +20,7 @@ assert.equal(response.status, 200, "Built SSR function must render the homepage"
 const html = await response.text();
 assert.match(
   html.replace(/<[^>]*>/g, ""),
-  /Kohler has the right products\. ACS helps shoppers find them\./,
+  /Kohler has the right products\. Cimulate helps shoppers find them\./,
 );
 assert.match(html, /<main/);
 assert.doesNotMatch(html, /__l5e|__lovable|lovable\.(dev|app)/);
