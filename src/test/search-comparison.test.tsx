@@ -39,7 +39,7 @@ describe("Kohler search comparison", () => {
       const screenshots = proposed.getAllByRole("img");
       expect(screenshots[0]).toHaveAttribute("src", query.screenshot);
       expect(screenshots[1]).toHaveAttribute("src", query.proposed);
-      expect(proposed.getByText(`${query.retailer} · Powered by ACS`)).toBeVisible();
+      expect(proposed.getByText(`${query.retailer} · Powered by Cimulate`)).toBeVisible();
       expect(proposed.getByText(query.count)).toBeVisible();
       expect(proposed.getByText(query.acsCount)).toBeVisible();
     });
@@ -52,7 +52,7 @@ describe("Kohler search comparison", () => {
       "src",
       "/images/kohler-bathroom-mirror-with-lights.png",
     );
-    expect(proposed.getByRole("img", { name: /SharkNinja ACS-powered/ })).toHaveAttribute(
+    expect(proposed.getByRole("img", { name: /SharkNinja Cimulate-powered/ })).toHaveAttribute(
       "src",
       "/images/sharkninja-vacuum-with-headlights.png",
     );
