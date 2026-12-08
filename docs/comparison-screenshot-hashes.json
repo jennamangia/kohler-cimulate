@@ -1,0 +1,26 @@
+[
+  {
+    "path": "public/images/cuisinart-dishwasher-safe-cutting-board.png",
+    "sha256": "865a4119f1d1fb76ef8857db33648e19fa064ac9ffc75d8ce71a1f62c19e1ca9"
+  },
+  {
+    "path": "public/images/kohler-bathroom-mirror-with-lights.png",
+    "sha256": "df9f82c91bd7b4ee8ceb6fd036be3d0a1acbc4a6964ee691994c4de28bf8da2f"
+  },
+  {
+    "path": "public/images/kohler-dishwasher-safe-cutting-board.png",
+    "sha256": "5a22e627a82ca6cf4e6d106cc8ae72e3fc9645c2600cfccb804793e42e3b6322"
+  },
+  {
+    "path": "public/images/kohler-high-pressure-shower-head.png",
+    "sha256": "a11bafe2ed7dd587268cab4906b30e154406c04b37f33d808ee95cc3ff194de1"
+  },
+  {
+    "path": "public/images/sharkninja-high-suction-vacuum.png",
+    "sha256": "489cabb05092653a3ab47e891a779e37dec8901d6ecc26ee67c6c45f25f740e7"
+  },
+  {
+    "path": "public/images/sharkninja-vacuum-with-headlights.png",
+    "sha256": "383349679093ba78fcef91b7c930ea9e49ecc9e44a759e18b0e0cfc67b5022b1"
+  }
+]
