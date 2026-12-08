@@ -2,9 +2,11 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ShopperAgent } from "@/components/microsite/ShopperAgent";
 
-const opening = /renovating my primary bathroom/;
-const firstAnswer = /do you prefer gentle overhead rain/;
-const showerPreference = /I want rainfall/;
+const opening =
+  "I'm renovating my bathroom to feel more like a luxury spa. I love the look of this showerhead, but will it give me a strong enough spray?";
+const firstAnswer = /Statement rainhead you’re viewing has two sprays/;
+const alternativeRequest =
+  "Is there another showerhead you'd recommend? I want to make sure I'm choosing the right one.";
 const pairing = /pair it with the Ceric/;
 
 describe("Illustrative Kohler Shopper Agent", () => {
@@ -76,10 +78,10 @@ describe("Illustrative Kohler Shopper Agent", () => {
     report(0);
     report(0.5);
     act(() => vi.advanceTimersByTime(30000));
-    expect(history.queryByText(showerPreference)).toBeNull();
+    expect(history.queryByText(alternativeRequest)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Resume conversation" }));
     advance();
-    expect(history.getByText(showerPreference)).toBeVisible();
+    expect(history.getByText(alternativeRequest)).toBeVisible();
 
     for (let n = 0; n < 6; n++) advance();
     report(0);
@@ -121,9 +123,9 @@ describe("Illustrative Kohler Shopper Agent", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Explore your spa bathroom" }));
     expect(screen.getByRole("log")).toBe(history);
-    expect(within(history).queryByText(showerPreference)).toBeNull();
+    expect(within(history).queryByText(alternativeRequest)).toBeNull();
     act(() => vi.advanceTimersByTime(5500));
-    expect(within(history).getByText(showerPreference)).toBeVisible();
+    expect(within(history).getByText(alternativeRequest)).toBeVisible();
     expect(within(history).getByText(opening)).toBeVisible();
   });
 
@@ -132,7 +134,16 @@ describe("Illustrative Kohler Shopper Agent", () => {
     fireEvent.click(screen.getByRole("button", { name: "Play conversation" }));
     const history = within(screen.getByRole("log"));
 
-    for (let n = 0; n < 4; n++) advance();
+    advance();
+    advance();
+    expect(history.getByText(firstAnswer)).toHaveTextContent(
+      /Katalyst®.*Deep Massage.*1\.75 gpm at 80 psi/,
+    );
+    expect(history.queryByRole("list")).toBeNull();
+    advance();
+    expect(history.getByText(alternativeRequest)).toBeVisible();
+    expect(history.queryByRole("list")).toBeNull();
+    advance();
     const rainheads = within(history.getByRole("list", { name: "Rainheads for your shower" }));
     expect(rainheads.getAllByRole("link")).toHaveLength(2);
     expect(rainheads.getAllByRole("img")).toHaveLength(2);
@@ -144,16 +155,20 @@ describe("Illustrative Kohler Shopper Agent", () => {
     expect(history.queryByRole("table")).toBeNull();
 
     advance();
-    expect(history.getByText(/which would you choose for me/)).toBeVisible();
+    expect(history.getByText(/Which would you choose for my spa shower/)).toBeVisible();
     advance();
     const comparison = within(history.getByRole("table", { name: "Compare the two rainheads" }));
     expect(comparison.getAllByRole("columnheader")).toHaveLength(2);
     expect(comparison.getByRole("cell", { name: "2.5 gpm" })).toBeVisible();
     expect(comparison.getByRole("cell", { name: "1.75 gpm at 80 psi" })).toBeVisible();
     advance();
-    expect(history.getByText(/choose Statement for your spa shower/)).toBeVisible();
+    expect(history.getByText(/stay with the Statement if you can ceiling-mount it/)).toBeVisible();
     advance();
-    expect(history.getByText(/What soaking tub and lighted bathroom mirror/)).toBeVisible();
+    expect(
+      history.getByText(
+        "I think I'll go with the Statement. Can you recommend a soaking tub and lighted mirror to complete the look?",
+      ),
+    ).toBeVisible();
     advance();
     const complements = within(history.getByRole("list", { name: "Complete your spa bathroom" }));
     expect(complements.getByRole("link", { name: /Ceric/ })).toHaveAttribute(
