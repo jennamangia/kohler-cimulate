@@ -1,50 +1,70 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Pause, Play, RotateCcw, X, ZoomIn } from "lucide-react";
-import { FaucetCarousel } from "./FaucetCarousel";
+import { ProductCarousel, RainheadComparison } from "./ShopperAgentProducts";
 import { Lightbox } from "./Sections";
 
-const productPage = "/images/shopper-agent/kohler-vox-product-page.webp";
-const productAlt =
-  "Kohler’s WasteLAB Vox product page for the 23-inch rectangular vessel bathroom sink.";
-
-const exchanges = [
-  {
-    question: "How does the Vox sink install?",
-    answer:
-      "The WasteLAB Vox is a rectangular vessel sink. It sits on top of the counter. This model is 23 inches wide and has no overflow.",
-  },
-  {
-    question: "Will it fit on my small vanity?",
-    answer:
-      "Check the countertop depth and width against the installation guide, and leave room behind the sink if you plan to mount the faucet on the counter.",
-  },
-  {
-    question: "Can I see some faucet options?",
-    answer:
-      "Here are three Kohler bathroom sink faucets to compare. Check the spout height and reach against the basin rim and your countertop layout before choosing.",
-    faucets: true,
-  },
-  {
-    question: "What else should I check before ordering?",
-    answer:
-      "Confirm the drain type for a sink without an overflow, the faucet hole spacing, and the clearance below the countertop for plumbing.",
-  },
-];
+const productPage = "/images/shopper-agent/statement-product-page.webp";
+const productAlt = "Kohler product page for the Statement Oblong 14-inch two-function rainhead.";
 
 const openingPause = 600;
 const autoplayDelay = 1000;
 const visibilityThreshold = 0.5;
-const messages = exchanges
-  .flatMap(({ question, answer, faucets }) => [
-    { speaker: "Shopper" as const, text: question, pause: 1800 },
-    { speaker: "Shopper Agent" as const, text: answer, pause: faucets ? 8500 : 5500, faucets },
-  ])
-  .concat({
+
+const messages: {
+  speaker: "Shopper" | "Shopper Agent";
+  text: string;
+  pause: number;
+  content?: "rainheads" | "comparison" | "complements";
+}[] = [
+  {
+    speaker: "Shopper",
+    text: "I’m renovating my primary bathroom and want it to feel like a luxury spa. Where should I start?",
+    pause: 1800,
+  },
+  {
     speaker: "Shopper Agent",
-    text: "Start with the sink dimensions, then verify the faucet and drain against your installation before ordering.",
+    text: "I’d start with the shower, then look at a soaking bath and a lighted mirror. For the shower, do you prefer gentle overhead rain or a fuller spray that feels strong enough to rinse your hair?",
+    pause: 5500,
+  },
+  {
+    speaker: "Shopper",
+    text: "I want rainfall, but I don’t want to give up the feeling of strong water pressure.",
+    pause: 1800,
+  },
+  {
+    speaker: "Shopper Agent",
+    text: "Both of these rainheads use Katalyst® air induction in their rain spray. It mixes air into the water to make larger, fuller droplets. That changes how the spray feels without raising your home’s water pressure.",
+    content: "rainheads",
+    pause: 11000,
+  },
+  {
+    speaker: "Shopper",
+    text: "How do the two rainheads differ, and which would you choose for me?",
+    pause: 1800,
+  },
+  {
+    speaker: "Shopper Agent",
+    text: "Here’s how they compare in Polished Chrome.",
+    content: "comparison",
+    pause: 14000,
+  },
+  {
+    speaker: "Shopper Agent",
+    text: "I’d choose Statement for your spa shower if you can ceiling-mount it. Its wider head gives you a broader rainfall experience, and Deep Massage adds a more concentrated spray when you want it. If you mainly want higher flow in one rain setting, choose the 2.5 gpm Contemporary and confirm it’s allowed locally.",
+    pause: 8500,
+  },
+  {
+    speaker: "Shopper",
+    text: "What soaking tub and lighted bathroom mirror would you pair with the Statement?",
+    pause: 1800,
+  },
+  {
+    speaker: "Shopper Agent",
+    text: "I’d pair it with the Ceric for a deep soak and the Verdera for even vanity lighting. A compatible wall dimmer lets you take the mirror from task lighting to a softer setting.",
+    content: "complements",
     pause: 0,
-    faucets: false,
-  });
+  },
+];
 
 function ChatBubble({ speaker, text }: { speaker: "Shopper" | "Shopper Agent"; text: string }) {
   const shopper = speaker === "Shopper";
@@ -129,8 +149,17 @@ export function ShopperAgent() {
     const log = transcript.current;
     if (!open || !log || !following.current) return;
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const latest = log.lastElementChild;
+    // Start tall product panels at their heading so the images appear with the message.
+    const showFromTop =
+      messages[visibleMessages - 1]?.content &&
+      latest &&
+      latest.getBoundingClientRect().height > log.clientHeight;
+    const top = showFromTop
+      ? log.scrollTop + latest.getBoundingClientRect().top - log.getBoundingClientRect().top
+      : log.scrollHeight;
     log.scrollTo?.({
-      top: log.scrollHeight,
+      top,
       behavior: reduceMotion ? "instant" : "smooth",
     });
   }, [open, visibleMessages, typing]);
@@ -152,7 +181,7 @@ export function ShopperAgent() {
         <figcaption className="border-b bg-secondary px-4 py-3 text-sm font-semibold text-primary sm:px-6">
           Illustrative Shopper Agent experience
           <span className="mt-1 block text-xs font-medium text-muted-foreground sm:ml-3 sm:mt-0 sm:inline">
-            Captured product page with a scripted Shopper Agent demonstration
+            Scripted Cimulate demonstration using a captured Kohler product page
           </span>
         </figcaption>
         <div className="grid grid-cols-1 items-start lg:grid-cols-[minmax(0,1fr)_22rem]">
@@ -185,7 +214,7 @@ export function ShopperAgent() {
               <header className="flex items-center gap-3 bg-[#242424] px-4 py-3 text-white">
                 <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
                 <div className="flex-1">
-                  <h3 className="text-sm font-semibold">Ask about Vox</h3>
+                  <h3 className="text-sm font-semibold">Explore your spa bathroom</h3>
                   <p className="text-xs text-white/90">Shopper Agent</p>
                 </div>
                 <button
@@ -205,7 +234,7 @@ export function ShopperAgent() {
                 id="product-transcript"
                 ref={transcript}
                 role="log"
-                aria-label="Vox conversation history"
+                aria-label="Spa bathroom conversation history"
                 aria-relevant="additions"
                 tabIndex={0}
                 onScroll={(event) => {
@@ -219,14 +248,16 @@ export function ShopperAgent() {
               >
                 {!visibleMessages && !playing && (
                   <p className="rounded-xl bg-[#f5f4f1] p-4">
-                    Watch a shopper check whether the Vox sink suits their vanity and compare faucet
-                    options.
+                    Watch a shopper compare Kohler rainheads and find a soaking bath and lighted
+                    mirror to complete a spa bathroom.
                   </p>
                 )}
-                {messages.slice(0, visibleMessages).map(({ speaker, text, faucets }) => (
+                {messages.slice(0, visibleMessages).map(({ speaker, text, content }) => (
                   <div key={text} className="space-y-2">
                     <ChatBubble speaker={speaker} text={text} />
-                    {faucets && <FaucetCarousel />}
+                    {content === "rainheads" && <ProductCarousel collection="rainheads" />}
+                    {content === "comparison" && <RainheadComparison />}
+                    {content === "complements" && <ProductCarousel collection="complements" />}
                   </div>
                 ))}
                 {typing && (
@@ -295,7 +326,7 @@ export function ShopperAgent() {
                 }}
                 className="ml-auto flex items-center gap-2 rounded-full bg-[#242424] px-4 py-3 text-sm font-semibold text-white hover:bg-[#404040] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#242424]"
               >
-                <MessageCircle className="size-4" aria-hidden="true" /> Ask about Vox
+                <MessageCircle className="size-4" aria-hidden="true" /> Explore your spa bathroom
               </button>
             )}
           </div>
@@ -304,14 +335,14 @@ export function ShopperAgent() {
       <div className="reveal mt-8 max-w-3xl">
         <p className="text-xl font-semibold">From product discovery to purchase confidence.</p>
         <p className="mt-2 leading-relaxed text-muted-foreground">
-          Search connects shoppers to relevant products. Shopper Agent helps them explore the
-          details, ask questions, and feel confident about their choice.
+          Cimulate helps shoppers compare technical differences, choose with confidence, and
+          discover complementary products across categories.
         </p>
       </div>
       <Lightbox
         src={zoom ? productPage : null}
         onClose={() => setZoom(false)}
-        label="Enlarged Vox product page"
+        label="Enlarged Statement product page"
         alt={productAlt}
       />
     </section>

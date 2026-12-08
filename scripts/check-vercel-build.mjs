@@ -59,10 +59,11 @@ for (const file of ["west-marine-v2.png", "pacsun-v3.png", "ann-taylor.png"]) {
 for (const file of [
   "brands/kohler.svg",
   "brands/commercetools.svg",
-  "shopper-agent/kohler-vox-product-page.webp",
-  "shopper-agent/castia.webp",
-  "shopper-agent/purist.webp",
-  "shopper-agent/parallel.webp",
+  "shopper-agent/statement-product-page.webp",
+  "shopper-agent/contemporary-rainhead.webp",
+  "shopper-agent/statement-rainhead.webp",
+  "shopper-agent/ceric-bath.webp",
+  "shopper-agent/verdera-mirror.webp",
 ]) {
   await access(resolve(output, "static", "images", file));
 }
